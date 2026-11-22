@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Egg
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSo
   ItemName: Egg
-  ItemSprite: {fileID: 0}
+  ItemSprite: {fileID: 21300000, guid: b6d61b82aceb5db419389cc20d2cde01, type: 3}

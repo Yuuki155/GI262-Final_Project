@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Cheese
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSo
   ItemName: Cheese
-  ItemSprite: {fileID: 0}
+  ItemSprite: {fileID: 21300000, guid: e73262afd16eccf4686de09d4f257073, type: 3}

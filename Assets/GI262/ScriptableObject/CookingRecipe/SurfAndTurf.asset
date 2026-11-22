@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CookingRecipeSo
   Ingredient:
     _serializedList:
-    - Key: {fileID: 11400000, guid: b5fb598c3ecd87644a202d64f0f7ab1e, type: 2}
+    - Key: {fileID: 11400000, guid: b70dd7b835089424693732982fe9c18f, type: 2}
       Value: 1
     - Key: {fileID: 11400000, guid: dccab538a5bf3584eb73a2813972fd56, type: 2}
       Value: 1

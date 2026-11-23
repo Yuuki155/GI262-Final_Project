@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: PorkChopAndCarrot
   m_EditorClassIdentifier: Assembly-CSharp::FoodSo
   ItemName: Pork Chop & Carrot
-  ItemSprite: {fileID: 0}
+  ItemSprite: {fileID: 21300000, guid: 5a6216a1f2dab7c4ca4f563b8efa2ce6, type: 3}

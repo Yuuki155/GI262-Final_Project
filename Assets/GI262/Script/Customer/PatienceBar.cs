@@ -48,6 +48,10 @@ public class PatienceBar : MonoBehaviour
         else
             fillImage.color = lowColor;
     }
+    public void SetdecreaseRate(float rate)
+    {
+        decreaseRate = rate;
+    }
     public void ResetcurrPatience()
     {
         currPatience = maxPatience;

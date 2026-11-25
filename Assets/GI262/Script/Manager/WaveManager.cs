@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,21 +13,29 @@ public class WaveData
 }
 public class WaveManager : MonoBehaviour
 {
-
-
     [Header("Set Customer")]
     [SerializeField] private Customer customerPrefab;
     [SerializeField] private List<Transform> spawnPoints = new List<Transform>();
+    [SerializeField] private float delayAfterSlotFreed = 1.5f;
 
     [Header("Set all waves")]
     [SerializeField] private List<WaveData> waves = new List<WaveData>();
     [SerializeField] private float timeBetweenWaves = 10f;
 
+    [Header("Game State")]
+    [SerializeField] private int timeOutCount = 0;
+    [SerializeField] private bool isGameOver = false;
+
     private int currentWaveIndex = 0;
     private bool isSpawningWave = false;
-    private List<Transform> availableSpawnPoints = new List<Transform>();
+    private Dictionary<Transform, Customer> occupiedPoints = new Dictionary<Transform, Customer>();
+
     void Start()
     {
+        foreach (var point in spawnPoints)
+        {
+            occupiedPoints[point] = null;
+        }
         StartNextWave();
     }
     public void StartNextWave()
@@ -45,15 +52,25 @@ public class WaveManager : MonoBehaviour
     private IEnumerator SpawnWaveRoutine(WaveData wave)
     {
         isSpawningWave = true;
+        timeOutCount = 0;
         Debug.Log($"Start: {wave.waveName}");
 
         for (int i = 0; i < wave.customerCount; i++)
         {
+            if (isGameOver) yield break;
+            if (GetEmptySpawnPoints().Count == 0)
+            {
+                yield return new WaitUntil(() => GetEmptySpawnPoints().Count > 0);
+                yield return new WaitForSeconds(delayAfterSlotFreed);
+            }
+
             SpawnCustomerWithOrder(wave);
             yield return new WaitForSeconds(wave.timeBetweenSpawns);
         }
 
         isSpawningWave = false;
+        yield return new WaitUntil(() => AreAllSpawnPointsEmpty());
+
         currentWaveIndex++;
 
         if (currentWaveIndex < waves.Count)
@@ -67,6 +84,22 @@ public class WaveManager : MonoBehaviour
             Debug.Log("ผ่านครบทุก Wave แล้ว!");
         }
     }
+    private List<Transform> GetEmptySpawnPoints()
+    {
+        List<Transform> emptyPoints = new List<Transform>();
+        foreach (var point in spawnPoints)
+        {
+            if (occupiedPoints[point] == null)
+            {
+                emptyPoints.Add(point);
+            }
+        }
+        return emptyPoints;
+    }
+    private bool AreAllSpawnPointsEmpty()
+    {
+        return GetEmptySpawnPoints().Count == spawnPoints.Count;
+    }
     private void SpawnCustomerWithOrder(WaveData wave)
     {
         if (wave.foodList == null || wave.foodList.Count == 0)
@@ -74,14 +107,17 @@ public class WaveManager : MonoBehaviour
             Debug.LogWarning("ยังไม่ได้ใส่เมนูใน Allowed Menus ของ Wave นี้!");
             return;
         }
-        if (availableSpawnPoints.Count == 0)
-        {
-            availableSpawnPoints.AddRange(spawnPoints);
-        }
-        int randomIndex = Random.Range(0, availableSpawnPoints.Count);
-        Transform chosenSpawnPoint = availableSpawnPoints[randomIndex];
-        availableSpawnPoints.RemoveAt(randomIndex);
+
+        List<Transform> emptyPoints = GetEmptySpawnPoints();
+        if (emptyPoints.Count == 0) return;
+
+        int randomIndex = Random.Range(0, emptyPoints.Count);
+        Transform chosenSpawnPoint = emptyPoints[randomIndex];
+
         Customer newCustomer = Instantiate(customerPrefab, chosenSpawnPoint.position, chosenSpawnPoint.rotation);
+        occupiedPoints[chosenSpawnPoint] = newCustomer;
+
+        newCustomer.OnCustomerTimeOut += HandleCustomerTimeOut;
 
         int totalItems = Random.Range(1, wave.maxMenuTypes + 1);
         List<FoodSo> selectedOrders = new List<FoodSo>();
@@ -95,7 +131,26 @@ public class WaveManager : MonoBehaviour
             selectedOrders.Add(randomFood);
             selectedCounts.Add(randomCount);
         }
-
         newCustomer.SetOrder(selectedOrders, selectedCounts, totalItems);
+    }
+    private void HandleCustomerTimeOut()
+    {
+        if (isGameOver) return;
+
+        timeOutCount++;
+        int totalCustomersInWave = waves[currentWaveIndex].customerCount;
+        float timeOutRatio = (float)timeOutCount / totalCustomersInWave;
+        Debug.Log($"ลูกค้าหมดเวลา! ({timeOutCount}/{totalCustomersInWave} คน | {timeOutRatio * 100f:F0}%)");
+
+        if (timeOutRatio >= 0.5f)
+        {
+            TriggerGameOver();
+        }
+    }
+    private void TriggerGameOver()
+    {
+        isGameOver = true;
+        StopAllCoroutines();
+        Debug.Log("GAME OVER");
     }
 }

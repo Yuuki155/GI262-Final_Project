@@ -940,30 +940,47 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManager
   customerPrefab: {fileID: 5467698731656902061, guid: 90200997b105ab64987d4df98989fd8a, type: 3}
+  PatienceRate: 0
   spawnPoints:
   - {fileID: 1639485966}
   - {fileID: 1947913792}
   - {fileID: 872810091}
   - {fileID: 1171507124}
+  delayAfterSlotFreed: 1.5
   waves:
   - waveName: 1
-    customerCount: 2
+    customerCount: 5
     timeBetweenSpawns: 5
     foodList:
-    - {fileID: 11400000, guid: ab6938f4610c5e24cb353e47653d8e94, type: 2}
     - {fileID: 11400000, guid: 8d5d0b1e875c3c14894368c4d847289b, type: 2}
+    - {fileID: 11400000, guid: ab6938f4610c5e24cb353e47653d8e94, type: 2}
     maxMenuTypes: 1
     maxQuantityPerItem: 1
   - waveName: 2
-    customerCount: 3
-    timeBetweenSpawns: 5
+    customerCount: 7
+    timeBetweenSpawns: 7
     foodList:
     - {fileID: 11400000, guid: db79032f7f92b8e498a1e80038b95249, type: 2}
-    - {fileID: 11400000, guid: ab6938f4610c5e24cb353e47653d8e94, type: 2}
+    - {fileID: 11400000, guid: 3dc69c3273b22c64d899fe03815a5941, type: 2}
     - {fileID: 11400000, guid: 8d5d0b1e875c3c14894368c4d847289b, type: 2}
+    - {fileID: 11400000, guid: ab6938f4610c5e24cb353e47653d8e94, type: 2}
     maxMenuTypes: 1
     maxQuantityPerItem: 1
-  timeBetweenWaves: 20
+  - waveName: 3
+    customerCount: 9
+    timeBetweenSpawns: 10
+    foodList:
+    - {fileID: 11400000, guid: db79032f7f92b8e498a1e80038b95249, type: 2}
+    - {fileID: 11400000, guid: 3dc69c3273b22c64d899fe03815a5941, type: 2}
+    - {fileID: 11400000, guid: 458bb116ce5542646a76ba3b37d457ba, type: 2}
+    - {fileID: 11400000, guid: 3028a88d311138843b828a66f50387e0, type: 2}
+    - {fileID: 11400000, guid: 8d5d0b1e875c3c14894368c4d847289b, type: 2}
+    - {fileID: 11400000, guid: ab6938f4610c5e24cb353e47653d8e94, type: 2}
+    maxMenuTypes: 1
+    maxQuantityPerItem: 1
+  timeBetweenWaves: 10
+  timeOutCount: 0
+  isGameOver: 0
 --- !u!1 &1939880979
 GameObject:
   m_ObjectHideFlags: 0

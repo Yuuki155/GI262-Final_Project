@@ -1,24 +1,32 @@
-using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Customer : MonoBehaviour, IInteractable
 {
     [SerializeField] private bool isTalk = false;
+    [SerializeField] private bool timeOut = false;
     [SerializeField] private PatienceBar patienceBarUI;
+    [SerializeField] private List<Image> OrderItemImages;
+    public Action OnCustomerTimeOut;
     private Dictionary<FoodSo, int> OrderList = new Dictionary<FoodSo, int>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        patienceBarUI.gameObject.SetActive(false);
+        patienceBarUI.SetdecreaseRate(3);
+        patienceBarUI.gameObject.SetActive(true);
+        RefreshOrderItemSprite();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (patienceBarUI.isTimeUp == true)
+        if (patienceBarUI.isTimeUp == true && !timeOut)
         {
+            timeOut = true;
+            OnCustomerTimeOut?.Invoke();
             RemoveCustomer();
         }
     }
@@ -38,9 +46,11 @@ public class Customer : MonoBehaviour, IInteractable
         if (isTalk == false)
         {
             ShowOrder();
+            patienceBarUI.SetdecreaseRate(3);
+            patienceBarUI.ResetcurrPatience();
             patienceBarUI.gameObject.SetActive(true);
             isTalk = true;
-
+            RefreshOrderItemSprite();
             SpawnItem itemSpawner = FindFirstObjectByType<SpawnItem>();
             if (itemSpawner != null)
             {
@@ -120,6 +130,7 @@ public class Customer : MonoBehaviour, IInteractable
                 {
                     OrderList.Remove(heldFood);
                 }
+                RefreshOrderItemSprite();
                 if (OrderList.Count == 0)
                 {
                     Debug.Log("ลูกค้าได้รับอาหารครบแล้ว!");
@@ -136,6 +147,31 @@ public class Customer : MonoBehaviour, IInteractable
             Debug.Log($"สิ่งที่ถืออยู่ ({heldItem.GetItemName()}) ไม่ใช่อาหารที่เสิร์ฟได้");
         }
 
+    }
+    private void RefreshOrderItemSprite()
+    {
+        if (OrderItemImages == null) return;
+        List<Sprite> spritesToShow = new List<Sprite>();
+        if (isTalk)
+        {
+            foreach (var order in OrderList)
+            {
+                for (int count = 0; count < order.Value; count++)
+                {
+                    spritesToShow.Add(order.Key.GetItemSprite());
+                }
+            }
+        }
+        for (int i = 0; i < OrderItemImages.Count; i++)
+        {
+            bool shouldActive = spritesToShow.Count > i;
+            OrderItemImages[i].gameObject.SetActive(shouldActive);
+
+            if (shouldActive)
+            {
+                OrderItemImages[i].sprite = spritesToShow[i];
+            }
+        }
     }
 }
 

@@ -5,7 +5,11 @@ public class Player : MonoBehaviour
 {
     [SerializeField] Collider2D InteractCollider;
     [SerializeField] private PlayerInputReaderSo PlayerInputReader;
+    [SerializeField] private Sprite PlayerIdleSprite;
+    [SerializeField] private Sprite PlayerHoldingSprite;
+    
     [Header("Component")]
+    [SerializeField] private SpriteRenderer PlayerSpriteRenderer;
     [SerializeField] private SpriteRenderer HeldItemSpriteRenderer;
 
     private ItemSo _heldItem;
@@ -46,6 +50,7 @@ public class Player : MonoBehaviour
     {
         HeldItemSpriteRenderer.gameObject.SetActive(_heldItem != null);
         HeldItemSpriteRenderer.sprite = _heldItem?.GetItemSprite();
+        PlayerSpriteRenderer.sprite = _heldItem ? PlayerHoldingSprite : PlayerIdleSprite;
     }
 
     public void TryPickUpItem(ItemSo item)

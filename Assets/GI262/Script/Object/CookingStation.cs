@@ -10,10 +10,14 @@ public class CookingStation : MonoBehaviour, IInteractable
     [SerializeField] private List<Image> ItemImage;
     [SerializeField] private TMP_Text StationTextComponent;
     [SerializeField] private Slider CookingTimeSlider;
+    [SerializeField] private Image CookingTimeBarFillImage;
     
     [Header("Data")]
     [SerializeField] private string StationWaitingText;
     [SerializeField] private string StationCookingText;
+    [SerializeField] private Color StationWaitingColor = new(1, 0.62f, 0.25f);
+    [SerializeField] private Color StationCookingColor = new(0.58f, 1, 0.58f);
+    
     [SerializeField] private float CookingTime = 4f;
     
     private List<ItemSo> _containingItem = new();
@@ -33,7 +37,7 @@ public class CookingStation : MonoBehaviour, IInteractable
         if (!_isCooking) return;
 
         _cookingTimeLeft = Mathf.Max(0f, _cookingTimeLeft - Time.deltaTime);
-        if (_cookingTimeLeft <= 0f)
+        if (_cookingTimeLeft <= 0f && _cookingProduct)
         {
             FinishCooking();
             return;
@@ -65,6 +69,12 @@ public class CookingStation : MonoBehaviour, IInteractable
     
     private void CheckRecipeForCooking()
     {
+        if (_containingItem.Count == 0)
+        {
+            StopCooking();
+            return;
+        }
+
         foreach (CookingRecipeSo recipe in CookingRecipe)
         {
             if (!recipe) continue;
@@ -94,12 +104,15 @@ public class CookingStation : MonoBehaviour, IInteractable
                 return;
             }
         }
-        StopCooking();
+        StartCooking(null);
     }
     
     private void StartCooking(ItemSo product)
     {
-        _cookingTimeLeft = Mathf.Max(0f, CookingTime) * (_isCooking ? 0.5f : 1f);
+        float duration = Mathf.Max(0f, CookingTime);
+        _cookingTimeLeft = _isCooking
+            ? duration - (duration - _cookingTimeLeft) * 0.5f
+            : duration;
         _cookingProduct = product;
         _isCooking = true;
         RefreshCookingUI();
@@ -115,14 +128,19 @@ public class CookingStation : MonoBehaviour, IInteractable
 
     private void RefreshCookingUI()
     {
-        StationTextComponent.text = _isCooking ? StationCookingText : StationWaitingText;
+        bool isCookingValidRecipe = _isCooking && _cookingProduct;
+        StationTextComponent.text = isCookingValidRecipe ? StationCookingText : StationWaitingText;
         CookingTimeSlider.gameObject.SetActive(_isCooking);
         CookingTimeSlider.minValue = 0f;
         CookingTimeSlider.maxValue = 1f;
         CookingTimeSlider.wholeNumbers = false;
-        CookingTimeSlider.value = _isCooking && CookingTime > 0f
-            ? 1f - _cookingTimeLeft / CookingTime
+        CookingTimeSlider.value = _isCooking
+            ? (CookingTime > 0f ? 1f - _cookingTimeLeft / CookingTime : 1f)
             : 0f;
+
+        CookingTimeBarFillImage.color = isCookingValidRecipe ? StationCookingColor : StationWaitingColor;
+        //StationTextComponent.color = 
+
     }
     
     private void RefreshContainingItemSprite()
@@ -141,6 +159,7 @@ public class CookingStation : MonoBehaviour, IInteractable
         _containingItem = new();
         _containingItem.Add(_cookingProduct);
         StopCooking();
+        CheckRecipeForCooking();
         RefreshContainingItemSprite();
     }
     

@@ -217,8 +217,11 @@ MonoBehaviour:
   - {fileID: 3689492293792220969}
   StationTextComponent: {fileID: 937175051069124708}
   CookingTimeSlider: {fileID: 7066178193844530823}
+  CookingTimeBarFillImage: {fileID: 1999846997127448444}
   StationWaitingText: Input Correct Ingredients To Start Cooking
   StationCookingText: Cooking...
+  StationWaitingColor: {r: 1, g: 0.62, b: 0.25, a: 1}
+  StationCookingColor: {r: 0.58, g: 1, b: 0.58, a: 1}
   CookingTime: 4
 --- !u!212 &3414463563086180271
 SpriteRenderer:

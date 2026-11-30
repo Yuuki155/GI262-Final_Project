@@ -378,7 +378,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88c7a47bd6dd4244ea9990fa0e47ce37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Customer
+  spriteRenderer: {fileID: 2647416825018249622}
+  customerSprites:
+  - {fileID: 21300000, guid: 8953e4718d9796c4bbb11fe9463fec7a, type: 3}
+  - {fileID: 21300000, guid: c80b24278ee9ec24093e651f7551d40a, type: 3}
+  - {fileID: 21300000, guid: c810503274bd7e549a0afecf45ada86b, type: 3}
+  - {fileID: 21300000, guid: e2a84b0cd725fd34985881cd4e49eb4e, type: 3}
+  - {fileID: 21300000, guid: 9a89d42fa1bc39342a55b84ec0760157, type: 3}
+  - {fileID: 21300000, guid: 0cadf8ff3f5ff16488dcba3288fe86d5, type: 3}
+  - {fileID: 21300000, guid: 29840c4beff027f4c88218a53e7a8d94, type: 3}
+  - {fileID: 21300000, guid: ecb2a48a9c617864bbfe7b42b01cbcca, type: 3}
   isTalk: 0
+  timeOut: 0
   patienceBarUI: {fileID: 6949879474847290310}
   OrderItemImages:
   - {fileID: 5216032723034676410}

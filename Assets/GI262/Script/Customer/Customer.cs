@@ -5,6 +5,10 @@ using UnityEngine.UI;
 
 public class Customer : MonoBehaviour, IInteractable
 {
+    [Header("Customer Visuals")]
+    [SerializeField] private SpriteRenderer spriteRenderer; // ตัวแสดงผลรูปตัวละคร
+    [SerializeField] private List<Sprite> customerSprites;
+
     [SerializeField] private bool isTalk = false;
     [SerializeField] private bool timeOut = false;
     [SerializeField] private PatienceBar patienceBarUI;
@@ -15,6 +19,8 @@ public class Customer : MonoBehaviour, IInteractable
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        RandomizeAppearance();
+
         patienceBarUI.SetdecreaseRate(3);
         patienceBarUI.gameObject.SetActive(true);
         RefreshOrderItemSprite();
@@ -171,6 +177,19 @@ public class Customer : MonoBehaviour, IInteractable
             {
                 OrderItemImages[i].sprite = spritesToShow[i];
             }
+        }
+    }
+    private void RandomizeAppearance()
+    {
+        if (spriteRenderer == null)
+        {
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (spriteRenderer != null && customerSprites != null && customerSprites.Count > 0)
+        {
+            int randomIndex = UnityEngine.Random.Range(0, customerSprites.Count);
+            spriteRenderer.sprite = customerSprites[randomIndex];
         }
     }
 }

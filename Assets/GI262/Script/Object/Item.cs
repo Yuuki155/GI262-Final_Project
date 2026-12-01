@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Item : MonoBehaviour, IInteractable
 {
@@ -9,12 +10,16 @@ public class Item : MonoBehaviour, IInteractable
 
     private bool _hasInitialized;
 
+    public event UnityAction<ItemSo> OnItemPickedUp;
+    
     #region Engine Lifecycle
     private void Awake()
     {
         InitializeItem(ItemData);
     }
     #endregion
+    
+    public ItemSo GetItemData() => ItemData;
 
     public void InitializeItem(ItemSo itemData)
     {
@@ -36,6 +41,7 @@ public class Item : MonoBehaviour, IInteractable
         if (interactor.GetHeldItem()) return;
 
         interactor.TryPickUpItem(ItemData);
+        OnItemPickedUp?.Invoke(ItemData);
         Destroy(gameObject);
     }
 }

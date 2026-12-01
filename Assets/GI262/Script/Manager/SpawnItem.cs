@@ -2,6 +2,7 @@ using AYellowpaper.SerializedCollections;
 using System.Reflection;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class SpawnItem : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class SpawnItem : MonoBehaviour
     [SerializeField] private Item itemPrefab;
     [SerializeField] private Transform spawnArea;
     [SerializeField] private float spawnRadius = 4.5f;
+    [SerializeField] private List<Counter> SpawnCounters = new();
     
     [Header("Recipe Database")]
     [SerializeField] private List<CookingRecipeSo> allRecipes = new List<CookingRecipeSo>();
@@ -71,7 +73,8 @@ public class SpawnItem : MonoBehaviour
         {
             for (int i = 0; i < multiplierQuantity; i++)
             {
-                SpawnSingleItem(targetItem);
+                //SpawnSingleItem(targetItem);
+                SpawnSingleItemOnCounter(targetItem);
             }
         }
     }
@@ -100,5 +103,19 @@ public class SpawnItem : MonoBehaviour
 
         Item spawnedItem = Instantiate(itemPrefab, spawnPos, Quaternion.identity);
         spawnedItem.InitializeItem(itemData);
+    }
+    
+    private void SpawnSingleItemOnCounter(ItemSo itemData)
+    {
+        List<Counter> availableCounters = SpawnCounters.FindAll(counter => counter != null && !counter.HasItem);
+        if (availableCounters.Count == 0)
+        {
+            Debug.LogWarning("No empty counters available to spawn an item.");
+            SpawnSingleItem(itemData);
+            return;
+        }
+
+        Counter counter = availableCounters[Random.Range(0, availableCounters.Count)];
+        counter.PlaceItem(itemData);
     }
 }

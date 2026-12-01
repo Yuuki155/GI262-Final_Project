@@ -46,6 +46,8 @@ public class CookingStation : MonoBehaviour, IInteractable
         RefreshCookingUI();
     }
     #endregion
+
+    private string GetStationCookingText() => $"{StationCookingText} {_cookingProduct.GetItemName()}...";
     
     public void Interact(Player interactor)
     {
@@ -129,7 +131,7 @@ public class CookingStation : MonoBehaviour, IInteractable
     private void RefreshCookingUI()
     {
         bool isCookingValidRecipe = _isCooking && _cookingProduct;
-        StationTextComponent.text = isCookingValidRecipe ? StationCookingText : StationWaitingText;
+        StationTextComponent.text = isCookingValidRecipe ? GetStationCookingText() : StationWaitingText;
         CookingTimeSlider.gameObject.SetActive(_isCooking);
         CookingTimeSlider.minValue = 0f;
         CookingTimeSlider.maxValue = 1f;

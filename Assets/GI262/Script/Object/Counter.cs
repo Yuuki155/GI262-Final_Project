@@ -11,18 +11,16 @@ public class Counter : MonoBehaviour, IInteractable
     public void Interact(Player interactor)
     {
         if(!interactor) return;
-        if (interactor.GetHeldItem())
+        if (_containingItem != null)
         {
-            if (_containingItem != null) return;
+            bool isSwapping = interactor.GetHeldItem() != null;
+            _containingItem.Interact(interactor);
+            if (!isSwapping) _containingItem = null;
+        }
+        else if (interactor.GetHeldItem())
+        {
             PlaceItem(interactor.GetHeldItem());
             interactor.RemoveCurrentItem();
-            
-        }
-        else
-        {
-            if (_containingItem == null) return;
-            _containingItem.Interact(interactor);
-            _containingItem = null;
         }
     }
 

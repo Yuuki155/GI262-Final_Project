@@ -220,7 +220,7 @@ MonoBehaviour:
   CookingTimeSlider: {fileID: 7066178193844530823}
   CookingTimeBarFillImage: {fileID: 1999846997127448444}
   StationWaitingText: Input Correct Ingredients To Start Cooking
-  StationCookingText: Cooking...
+  StationCookingText: Cooking
   StationWaitingColor: {r: 1, g: 0.62, b: 0.25, a: 1}
   StationCookingColor: {r: 0.58, g: 1, b: 0.58, a: 1}
   CookingTime: 4
@@ -1236,9 +1236,9 @@ MonoBehaviour:
   m_fontSize: 24
   m_fontSizeBase: 24
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 24
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512

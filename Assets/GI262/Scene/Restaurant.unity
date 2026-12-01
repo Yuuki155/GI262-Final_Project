@@ -1670,7 +1670,6 @@ GameObject:
   m_Component:
   - component: {fileID: 670217556}
   - component: {fileID: 670217557}
-  - component: {fileID: 670217558}
   m_Layer: 0
   m_Name: RecipeNote
   m_TagString: Untagged
@@ -1714,19 +1713,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 670217555}
   m_CullTransparentMesh: 1
---- !u!114 &670217558
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 670217555}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15fefafc7c64c4b4b971b61819c896a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RecipeNote
-  recipeBookRoot: {fileID: 670217555}
 --- !u!1 &695239558
 GameObject:
   m_ObjectHideFlags: 0
@@ -5221,6 +5207,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1973129615}
   m_CullTransparentMesh: 1
+--- !u!1 &2001303286
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2001303289}
+  - component: {fileID: 2001303287}
+  m_Layer: 0
+  m_Name: RecipeBookManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2001303287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001303286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15fefafc7c64c4b4b971b61819c896a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeNote
+  recipeBookRoot: {fileID: 670217555}
+--- !u!4 &2001303289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001303286}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.96, y: 1.12, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2019214623
 GameObject:
   m_ObjectHideFlags: 0
@@ -5527,6 +5558,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 266493995533383790, guid: 79e8f105913d92f49bee1c3c463ad9ac, type: 3}
+      propertyPath: CookingTime
+      value: 3.8
+      objectReference: {fileID: 0}
     - target: {fileID: 1077459242086707745, guid: 79e8f105913d92f49bee1c3c463ad9ac, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7
@@ -5799,11 +5834,12 @@ SceneRoots:
   m_Roots:
   - {fileID: 1613371469}
   - {fileID: 337184719}
+  - {fileID: 2001303289}
+  - {fileID: 698343394}
+  - {fileID: 1646570846}
   - {fileID: 4183890208928865276}
   - {fileID: 8934255598612086794}
   - {fileID: 4066896777189318693}
-  - {fileID: 698343394}
-  - {fileID: 1646570846}
   - {fileID: 2079524327}
   - {fileID: 1304284656}
   - {fileID: 857832873}

@@ -869,7 +869,7 @@ MonoBehaviour:
   patienceSlider: {fileID: 5800853910894921317}
   maxPatience: 100
   currPatience: 0
-  decreaseRate: 3
+  decreaseRate: 2.75
   isTimeUp: 0
   fillImage: {fileID: 2448262576433180516}
   normalColor: {r: 0, g: 1, b: 0, a: 1}

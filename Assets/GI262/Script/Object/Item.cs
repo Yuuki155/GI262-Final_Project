@@ -38,10 +38,23 @@ public class Item : MonoBehaviour, IInteractable
 
     public void Interact(Player interactor)
     {
-        if (interactor.GetHeldItem()) return;
+        if (!interactor || !ItemData) return;
 
-        interactor.TryPickUpItem(ItemData);
-        OnItemPickedUp?.Invoke(ItemData);
-        Destroy(gameObject);
+        ItemSo pickedUpItem = ItemData;
+        ItemSo previouslyHeldItem = interactor.GetHeldItem();
+        interactor.RemoveCurrentItem();
+        interactor.TryPickUpItem(pickedUpItem);
+
+        if (previouslyHeldItem)
+        {
+            ItemData = previouslyHeldItem;
+            RefreshHeldItemSprite();
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+
+        OnItemPickedUp?.Invoke(pickedUpItem);
     }
 }

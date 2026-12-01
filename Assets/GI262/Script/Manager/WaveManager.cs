@@ -26,6 +26,10 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private int timeOutCount = 0;
     [SerializeField] private bool isGameOver = false;
 
+    [Header("UI")]
+    [SerializeField] private GameObject GameOverUI;
+    [SerializeField] private GameObject GameWinUI;
+
     private int currentWaveIndex = 0;
     private bool isSpawningWave = false;
     private Dictionary<Transform, Customer> occupiedPoints = new Dictionary<Transform, Customer>();
@@ -81,7 +85,7 @@ public class WaveManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("ผ่านครบทุก Wave แล้ว!");
+            TriggerGameWin();
         }
     }
     private List<Transform> GetEmptySpawnPoints()
@@ -152,5 +156,19 @@ public class WaveManager : MonoBehaviour
         isGameOver = true;
         StopAllCoroutines();
         Debug.Log("GAME OVER");
+        Time.timeScale = 0f;
+        GameOverUI.SetActive(true);
     }
+
+    private void TriggerGameWin()
+    {
+        isGameOver = true;
+        StopAllCoroutines();
+        Debug.Log("ผ่านครบทุก Wave แล้ว!");
+        Time.timeScale = 0f;
+        GameWinUI.SetActive(true);
+    }
+    
+    
+    
 }

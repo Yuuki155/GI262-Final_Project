@@ -12,9 +12,6 @@ public class SpawnItem : MonoBehaviour
     [SerializeField] private float spawnRadius = 4.5f;
     [SerializeField] private List<Counter> SpawnCounters = new();
     
-    [Header("Recipe Database")]
-    [SerializeField] private List<CookingRecipeSo> allRecipes = new List<CookingRecipeSo>();
-    
     private FieldInfo ingredientField;
     private FieldInfo productField;
 
@@ -54,13 +51,13 @@ public class SpawnItem : MonoBehaviour
         // แตกสูตรย่อยลงไปอีกชั้น
         if (recipe != null)
         {
-            var ingredients = ingredientField.GetValue(recipe) as SerializedDictionary<IngredientSo, int>;
+            var ingredients = ingredientField.GetValue(recipe) as SerializedDictionary<ItemSo, int>;
 
             if (ingredients != null)
             {
                 foreach (var ing in ingredients)
                 {
-                    IngredientSo subIngredient = ing.Key;
+                    ItemSo subIngredient = ing.Key;
                     int requiredAmount = ing.Value * multiplierQuantity;
 
                     // เรียกตัวเองซ้ำเพื่อเช็คว่าต้องแตกสูตรต่ออีกไหม
@@ -81,18 +78,7 @@ public class SpawnItem : MonoBehaviour
 
     private CookingRecipeSo FindRecipeForFood(ItemSo targetFood)
     {
-        foreach (CookingRecipeSo recipe in allRecipes)
-        {
-            if (recipe == null) continue;
-
-            // เทียบว่าตรงกับอาหารที่ลูกค้าสั่งหรือไม่
-            ItemSo product = productField.GetValue(recipe) as ItemSo;
-            if (product == targetFood)
-            {
-                return recipe;
-            }
-        }
-        return null;
+        return targetFood.GetShownRecipe();
     }
 
     private void SpawnSingleItem(ItemSo itemData)

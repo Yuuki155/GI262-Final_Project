@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FoodSo
   ItemName: Omelet With Minced Pork
   ItemSprite: {fileID: 21300000, guid: 589e0647cab635141b3a48b1c472f1c0, type: 3}
+  ShownRecipe: {fileID: 11400000, guid: 287631127e2629a4ea56849666803628, type: 2}

@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSo
   ItemName: Minced Pork
   ItemSprite: {fileID: 21300000, guid: 9c42c8691f5949d44b2508cad5356151, type: 3}
+  ShownRecipe: {fileID: 11400000, guid: 77f0cb3cf5533f74b8e3d11b6756e4a3, type: 2}

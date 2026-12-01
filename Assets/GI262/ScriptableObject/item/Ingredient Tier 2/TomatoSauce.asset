@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSo
   ItemName: Tomato Sauce
   ItemSprite: {fileID: 21300000, guid: 240b8f6d28bab7e4496f4b8d34867b63, type: 3}
+  ShownRecipe: {fileID: 11400000, guid: 300427fb472cf2e46b1273cd34b30300, type: 2}

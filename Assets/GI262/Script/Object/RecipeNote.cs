@@ -1,6 +1,7 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class RecipeNote : MonoBehaviour, IInteractable
+public class RecipeNote : MonoBehaviour
 {
     [SerializeField] private GameObject recipeBookRoot;
 
@@ -12,7 +13,15 @@ public class RecipeNote : MonoBehaviour, IInteractable
             recipeBookRoot.SetActive(false);
         Time.timeScale = 1f;
     }
-    public void Interact(Player interactor)
+    private void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
+        {
+            ToggleBook();
+        }
+    }
+
+    public void ToggleBook()
     {
         if (_isOpen)
             CloseBook();

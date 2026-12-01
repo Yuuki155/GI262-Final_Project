@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: CheesePizza
   m_EditorClassIdentifier: Assembly-CSharp::FoodSo
   ItemName: Cheese Pizza
-  ItemSprite: {fileID: 21300000, guid: 5a6216a1f2dab7c4ca4f563b8efa2ce6, type: 3}
+  ItemSprite: {fileID: 21300000, guid: 1f7cca5223228034a9344f00d02b109c, type: 3}

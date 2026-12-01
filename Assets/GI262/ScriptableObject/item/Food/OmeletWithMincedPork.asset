@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: OmeletWithMincedPork
   m_EditorClassIdentifier: Assembly-CSharp::FoodSo
   ItemName: Omelet With Minced Pork
-  ItemSprite: {fileID: 21300000, guid: 5a6216a1f2dab7c4ca4f563b8efa2ce6, type: 3}
+  ItemSprite: {fileID: 21300000, guid: 589e0647cab635141b3a48b1c472f1c0, type: 3}

@@ -5761,7 +5761,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 206247596297464985, guid: 7fe5ae0582fd03f41b2e827d96093cf2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3
+      value: -2.2
       objectReference: {fileID: 0}
     - target: {fileID: 206247596297464985, guid: 7fe5ae0582fd03f41b2e827d96093cf2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5794,30 +5794,6 @@ PrefabInstance:
     - target: {fileID: 206247596297464985, guid: 7fe5ae0582fd03f41b2e827d96093cf2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1146828471326231915, guid: 7fe5ae0582fd03f41b2e827d96093cf2, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1146828471326231915, guid: 7fe5ae0582fd03f41b2e827d96093cf2, type: 3}
-      propertyPath: m_WasSpriteAssigned
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3625391713161736968, guid: 7fe5ae0582fd03f41b2e827d96093cf2, type: 3}
-      propertyPath: m_Size.x
-      value: 1.7669296
-      objectReference: {fileID: 0}
-    - target: {fileID: 3625391713161736968, guid: 7fe5ae0582fd03f41b2e827d96093cf2, type: 3}
-      propertyPath: m_Size.y
-      value: 2.0571566
-      objectReference: {fileID: 0}
-    - target: {fileID: 3625391713161736968, guid: 7fe5ae0582fd03f41b2e827d96093cf2, type: 3}
-      propertyPath: m_Offset.x
-      value: -0.07669258
-      objectReference: {fileID: 0}
-    - target: {fileID: 3625391713161736968, guid: 7fe5ae0582fd03f41b2e827d96093cf2, type: 3}
-      propertyPath: m_Offset.y
-      value: 0.73985195
       objectReference: {fileID: 0}
     - target: {fileID: 7142116362040398102, guid: 7fe5ae0582fd03f41b2e827d96093cf2, type: 3}
       propertyPath: m_Name

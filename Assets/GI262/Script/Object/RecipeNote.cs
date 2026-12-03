@@ -11,7 +11,6 @@ public class RecipeNote : MonoBehaviour
     {
         if (recipeBookRoot != null)
             recipeBookRoot.SetActive(false);
-        Time.timeScale = 1f;
     }
     private void Update()
     {

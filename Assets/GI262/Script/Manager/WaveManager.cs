@@ -20,6 +20,7 @@ public class WaveManager : MonoBehaviour
 
     [Header("Set all waves")]
     [SerializeField] private List<WaveData> waves = new List<WaveData>();
+    [SerializeField] private float initialDelay = 1f;
     [SerializeField] private float timeBetweenWaves = 10f;
 
     [Header("Game State")]
@@ -29,17 +30,21 @@ public class WaveManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] private GameObject GameOverUI;
     [SerializeField] private GameObject GameWinUI;
+    [Header("")]
+    [SerializeField] private AudioSource doorAudioSource;
 
     private int currentWaveIndex = 0;
     private bool isSpawningWave = false;
     private Dictionary<Transform, Customer> occupiedPoints = new Dictionary<Transform, Customer>();
 
-    void Start()
+    IEnumerator Start()
     {
         foreach (var point in spawnPoints)
         {
             occupiedPoints[point] = null;
         }
+
+        yield return new WaitForSeconds(initialDelay);
         StartNextWave();
     }
     public void StartNextWave()
@@ -122,6 +127,7 @@ public class WaveManager : MonoBehaviour
         occupiedPoints[chosenSpawnPoint] = newCustomer;
 
         newCustomer.OnCustomerTimeOut += HandleCustomerTimeOut;
+        doorAudioSource.Play();
 
         int totalItems = Random.Range(1, wave.maxMenuTypes + 1);
         List<FoodSo> selectedOrders = new List<FoodSo>();

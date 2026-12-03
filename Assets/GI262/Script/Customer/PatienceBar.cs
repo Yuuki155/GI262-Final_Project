@@ -9,6 +9,8 @@ public class PatienceBar : MonoBehaviour
     public float currPatience;
     public float decreaseRate = 10f;
     public bool isTimeUp = false;
+    [SerializeField] private AudioSource overDecreaseAudioSource; // เสียงตอนหมดหลอด
+    [SerializeField] private AudioSource midDecreaseAudioSource; // เสียงตอนครึ่งหลอด
 
     [Header("color Slider")]
     public Image fillImage;
@@ -32,6 +34,7 @@ public class PatienceBar : MonoBehaviour
         if (currPatience < 0)
         {
             currPatience = 0;
+            overDecreaseAudioSource.Play();
             isTimeUp = true;
         }
 
@@ -44,7 +47,11 @@ public class PatienceBar : MonoBehaviour
         if (currPatience > 70)
             fillImage.color = normalColor;
         else if (currPatience > 50)
-            fillImage.color = midColor;
+        {
+            fillImage.color = midColor; 
+            midDecreaseAudioSource.Play();
+        }
+            
         else
             fillImage.color = lowColor;
     }

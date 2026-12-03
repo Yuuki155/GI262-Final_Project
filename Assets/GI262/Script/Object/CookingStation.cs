@@ -19,7 +19,8 @@ public class CookingStation : MonoBehaviour, IInteractable
     [SerializeField] private Color StationCookingColor = new(0.58f, 1, 0.58f);
     
     [SerializeField] private float CookingTime = 4f;
-    
+    [SerializeField] private AudioSource CookingAudioSource;
+
     private List<ItemSo> _containingItem = new();
     private float _cookingTimeLeft;
     private bool _isCooking;
@@ -117,6 +118,7 @@ public class CookingStation : MonoBehaviour, IInteractable
             : duration;
         _cookingProduct = product;
         _isCooking = true;
+        CookingAudioSource.Play();
         RefreshCookingUI();
     }
 
@@ -125,6 +127,7 @@ public class CookingStation : MonoBehaviour, IInteractable
         _isCooking = false;
         _cookingTimeLeft = 0f;
         _cookingProduct = null;
+        CookingAudioSource.Stop();
         RefreshCookingUI();
     }
 

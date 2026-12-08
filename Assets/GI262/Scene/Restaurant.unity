@@ -535,7 +535,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 8071773332049481425, guid: 650ab00f8bb79754c90f16e1c6e490da, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e4e23a4aa1fea78429de560e4ac8bca8, type: 3}
-  m_PlayOnAwake: 0
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -6127,7 +6127,7 @@ MonoBehaviour:
   GameWinUI: {fileID: 1469825725}
   doorAudioSource: {fileID: 1989958826}
   startSource: {fileID: 1967827289}
-  winSource: {fileID: 0}
+  winSource: {fileID: 201859702}
   gameOverSource: {fileID: 1615048744}
 --- !u!1 &1650405721
 GameObject:

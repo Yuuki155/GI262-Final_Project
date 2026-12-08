@@ -52,7 +52,7 @@ public class Customer : MonoBehaviour, IInteractable
         if (isTalk == false)
         {
             ShowOrder();
-            patienceBarUI.SetdecreaseRate(3);
+            patienceBarUI.SetdecreaseRate(2);
             patienceBarUI.ResetcurrPatience();
             patienceBarUI.gameObject.SetActive(true);
             isTalk = true;

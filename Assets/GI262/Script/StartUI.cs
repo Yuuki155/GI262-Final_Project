@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class StartUI : MonoBehaviour
 {
+    [SerializeField] private AudioSource startSource;
     [SerializeField] private GameObject startUI;
     void Awake()
     {
@@ -16,5 +17,6 @@ public class StartUI : MonoBehaviour
     {
         Time.timeScale = 1f;
         startUI.SetActive(false);
+        startSource.Play();
     }
 }

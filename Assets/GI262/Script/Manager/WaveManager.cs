@@ -32,6 +32,9 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private GameObject GameWinUI;
     [Header("")]
     [SerializeField] private AudioSource doorAudioSource;
+    [SerializeField] private AudioSource startSource;
+    [SerializeField] private AudioSource winSource;
+    [SerializeField] private AudioSource gameOverSource;
 
     private int currentWaveIndex = 0;
     private bool isSpawningWave = false;
@@ -163,6 +166,8 @@ public class WaveManager : MonoBehaviour
         StopAllCoroutines();
         Debug.Log("GAME OVER");
         Time.timeScale = 0f;
+        gameOverSource.Play();
+        startSource.Stop();
         GameOverUI.SetActive(true);
     }
 
@@ -172,6 +177,8 @@ public class WaveManager : MonoBehaviour
         StopAllCoroutines();
         Debug.Log("ผ่านครบทุก Wave แล้ว!");
         Time.timeScale = 0f;
+        winSource.Play();
+        startSource.Stop();
         GameWinUI.SetActive(true);
     }
     
